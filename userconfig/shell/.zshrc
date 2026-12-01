@@ -249,14 +249,12 @@ fi
 
 export GHCR_USERNAME="$GITHUB_USERNAME"
 
-if [[ ! -e "$HOME/.gitconfig.local" || "$HOME/.secrets" -nt "$HOME/.gitconfig.local" ]]; then
-  if [[ -n "$GITHUB_USERNAME" ]]; then
-    git config --file "$HOME/.gitconfig.local" user.name "$GITHUB_USERNAME"
-  fi
+if [[ -n "$GITHUB_USERNAME" && "$(git config --file "$HOME/.gitconfig.local" user.name 2>/dev/null)" != "$GITHUB_USERNAME" ]]; then
+  git config --file "$HOME/.gitconfig.local" user.name "$GITHUB_USERNAME"
+fi
 
-  if [[ -n "$GITHUB_EMAIL" ]]; then
-    git config --file "$HOME/.gitconfig.local" user.email "$GITHUB_EMAIL"
-  fi
+if [[ -n "$GITHUB_EMAIL" && "$(git config --file "$HOME/.gitconfig.local" user.email 2>/dev/null)" != "$GITHUB_EMAIL" ]]; then
+  git config --file "$HOME/.gitconfig.local" user.email "$GITHUB_EMAIL"
 fi
 
 if [ -f "$HOME/.zshrc.local" ]; then
