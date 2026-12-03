@@ -108,19 +108,54 @@ The main thread only routes the loop. All detail stays in the state folder, so 2
 - Read only the header and the last five rows of `ledger.md`, and the last line of each sub-agent.
 - Do not read the round files yourself. The next sub-agent reads them.
 - Start each round with new sub-agents. Do not continue a sub-agent of an earlier round.
-- If the session lost the loop state, read the last rows of `ledger.md` again and continue from the last row.
+- If the session lost the loop state, read `matrix.md` and the last rows of `ledger.md` again and continue from the last row.
 
 ## Model tiers
 
-Start each sub-agent on its tier. `~/.agents/references/model-tiers.md` defines the tiers and their bindings.
+Start each sub-agent on its tier. `~/.agents/references/model-tiers.md` defines the tiers and their models. The matrices below define the effort level of each role.
 
-| Role | Tier |
-|---|---|
-| Main thread that routes the loop | `standard` |
-| `loop-implementer` | `standard`, or `deep` for the round after an advice |
-| `loop-triage` and its axis sub-agents | `standard` |
-| `triage-verifier` | `deep` |
-| `loop-advisor` | `top` |
+A **matrix** is a table that gives a tier and an effort level to each role. Three matrices exist: `light`, `regular`, and `heavy`. Use the matrix that Loop phase A selects. Start each sub-agent with the effort level of its row, not with the effort level of its agent definition.
+
+| Matrix | Use it for | Top tier | Cost |
+|---|---|---|---|
+| `light` | Small and clear tasks, and fast work. | Not used | Lowest |
+| `regular` | Most tasks. This is the default. | Not used | Medium |
+| `heavy` | Hard or risky tasks. | `top` for the advisor | Highest |
+
+### Matrix `light`
+
+This matrix does not use the `top` tier. It does not use a higher effort level than `medium`.
+
+| Role | Tier | Effort |
+|---|---|---|
+| Main thread that routes the loop | `light` | `low` |
+| `loop-implementer` | `standard` | `medium` |
+| `loop-triage` | `light` | `low` |
+| Axis sub-agents of the triage | `standard` | `medium` |
+| `triage-verifier` | `deep` | `medium` |
+| `loop-advisor` | `deep` | `medium` |
+
+### Matrix `regular`
+
+This matrix does not use the `top` tier.
+
+| Role | Tier | Effort |
+|---|---|---|
+| Main thread that routes the loop | `standard` | `medium` |
+| `loop-implementer` | `standard` | `medium` |
+| `loop-triage` and its axis sub-agents | `standard` | `medium` |
+| `triage-verifier` | `deep` | `medium` |
+| `loop-advisor` | `deep` | `high` |
+
+### Matrix `heavy`
+
+| Role | Tier | Effort |
+|---|---|---|
+| Main thread that routes the loop | `standard` | `medium` |
+| `loop-implementer` | `standard`, or `deep` for the round after an advice | `medium`, or `high` after an advice |
+| `loop-triage` and its axis sub-agents | `standard` | `medium` |
+| `triage-verifier` | `deep` | `high` |
+| `loop-advisor` | `top` | `medium` |
 
 ## Loop phase A: Prepare the state
 
@@ -129,14 +164,15 @@ Start each sub-agent on its tier. `~/.agents/references/model-tiers.md` defines 
 3. Write the approved plan to `plan.md` and the Phase 2 spec brief to `spec.md` in the state folder. If the session has no spec brief, run Phase 2 again to get it.
 4. Set `<base>` with `git merge-base HEAD <remote>/<default-branch>`.
 5. Set the round budget. Use the number that the user gives, or 10.
-6. Write `ledger.md` with this header:
+6. Select the matrix. Use the matrix that the user names. If the user names none, use `regular`. Write the matrix name to `matrix.md` in the state folder.
+7. Write `ledger.md` with this header:
 
    ```markdown
    | Round | Tree | Open | New | Persisting | Fixed | Reopened | Age | Checks | Progress |
    |---|---|---|---|---|---|---|---|---|---|
    ```
 
-Done when `plan.md`, `spec.md`, and `ledger.md` exist and `<base>` resolves.
+Done when `plan.md`, `spec.md`, `matrix.md`, and `ledger.md` exist and `<base>` resolves.
 
 ## Loop phase B: Run one round
 
@@ -169,7 +205,7 @@ Then do the first rule that applies:
 
 1. Start one `loop-advisor` sub-agent with the checkout path, the state folder, `<base>`, and `<n>`.
 2. **STOP**. Show the user the advisor line, the last three ledger rows, and the **Questions** section of `advice/<n>.md`. Ask how to continue, with these options:
-   - **Apply the advice**: run the next round with the advice file, with the implementer one tier up. Recommend this option when the advisor says `continue`.
+   - **Apply the advice**: run the next round with the advice file, with the implementer tier and effort of the matrix. Only the `heavy` matrix moves the implementer up after an advice. Recommend this option when the advisor says `continue`.
    - **Change the plan**: the user gives the change. Write it to `plan.md` and to a `## Plan change` section of `advice/<n>.md`, and run the next round with the advice file. Recommend this option when the advisor says `replan`.
    - **Answer the questions**: write the answers to an `## Answers` section of `advice/<n>.md`, and run the next round with the advice file. Recommend this option when the advisor says `ask-user`.
    - **Stop the loop**: keep the working tree as it is, and go to Phase 9.
