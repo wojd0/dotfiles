@@ -114,12 +114,12 @@ The main thread only routes the loop. All detail stays in the state folder, so 2
 
 Start each sub-agent on its tier. `~/.agents/references/model-tiers.md` defines the tiers and their models. The matrices below define the effort level of each role.
 
-A **matrix** is a table that gives a tier and an effort level to each role. Three matrices exist: `light`, `regular`, and `heavy`. Use the matrix that Loop phase A selects. Start each sub-agent with the effort level of its row, not with the effort level of its agent definition.
+A **matrix** is a table that gives a tier and an effort level to each role. Three matrices exist: `light`, `extra`, and `heavy`. Use the matrix that Loop phase A selects. Start each sub-agent with the effort level of its row, not with the effort level of its agent definition.
 
 | Matrix | Use it for | Top tier | Cost |
 |---|---|---|---|
 | `light` | Small and clear tasks, and fast work. | Not used | Lowest |
-| `regular` | Most tasks. This is the default. | Not used | Medium |
+| `extra` | Most tasks. This is the default. | Not used | Medium |
 | `heavy` | Hard or risky tasks. | `top` for the advisor | Highest |
 
 ### Matrix `light`
@@ -135,7 +135,7 @@ This matrix does not use the `top` tier. It does not use a higher effort level t
 | `triage-verifier` | `deep` | `medium` |
 | `loop-advisor` | `deep` | `medium` |
 
-### Matrix `regular`
+### Matrix `extra`
 
 This matrix does not use the `top` tier.
 
@@ -164,7 +164,7 @@ This matrix does not use the `top` tier.
 3. Write the approved plan to `plan.md` and the Phase 2 spec brief to `spec.md` in the state folder. If the session has no spec brief, run Phase 2 again to get it.
 4. Set `<base>` with `git merge-base HEAD <remote>/<default-branch>`.
 5. Set the round budget. Use the number that the user gives, or 10.
-6. Select the matrix. Use the matrix that the user names. If the user names none, use `regular`. Write the matrix name to `matrix.md` in the state folder.
+6. Select the matrix. Use the matrix that the user names. If the user names none, use `extra`. Write the matrix name to `matrix.md` in the state folder.
 7. Write `ledger.md` with this header:
 
    ```markdown
