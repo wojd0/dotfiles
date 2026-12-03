@@ -1,6 +1,6 @@
 ---
 name: gemini-cuse
-description: Desktop computer use on Windows, macOS, or Linux through a Gemini 3.8 Flash worker in the local Antigravity CLI (`agy`) and CUA Driver. Use when a task needs desktop GUI interaction or when the user delegates computer use to Gemini, agy, or Antigravity.
+description: Use for desktop app tasks when the current agent lacks support for the built-in computer-use skill and bundled Computer plugin. Delegate to a Gemini worker through Antigravity and CUA Driver on Windows, macOS, or Linux.
 ---
 
 # Gemini computer use

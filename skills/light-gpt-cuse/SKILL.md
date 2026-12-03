@@ -1,6 +1,6 @@
 ---
 name: light-gpt-cuse
-description: Delegate a desktop app task to a GPT Luna worker that uses the built-in computer-use skill and bundled Computer plugin. Use when the user asks for light-gpt-cuse or asks a Luna worker to operate a desktop app.
+description: Use for desktop app tasks when the current agent supports the built-in computer-use skill and bundled Computer plugin. Delegate to a GPT Luna worker that uses the skill and plugin.
 ---
 
 # Computer use with a Luna worker
