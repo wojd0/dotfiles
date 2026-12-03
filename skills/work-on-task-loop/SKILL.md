@@ -2,6 +2,7 @@
 name: work-on-task-loop
 description: Multi-phase workflow to research, plan, implement, and contribute a task or Jira ticket. It repeats implementation and code triage in sub-agents until the triage finds no problem, with stall escalation to an advisor and the user.
 disable-model-invocation: true
+argument-hint: "[light|extra|heavy] <task, ticket key, or Jira link>"
 ---
 
 # Plan and implement a task in a triage loop
@@ -14,6 +15,14 @@ Plan and implement a task or a Jira ticket through a multi-phase workflow. Phase
 2. When you start a phase, send the message: `<phase_name> phase started`.
 3. If a rule, configuration, or missing permission blocks an action, **STOP**. Tell the user what is blocked, give the command or steps to fix it, and ask whether they resolved the problem.
 4. Sub-agent definitions live in `~/.agents/agents/`. When a phase names a sub-agent, start it with that name as the agent type. If the agent type is not available, read its definition file and do its work yourself, and tell the user that the phase ran without the sub-agent.
+
+## Invocation
+
+The skill takes this input: `[light|extra|heavy] <task>`.
+
+1. If the first word of the input is `light`, `extra`, or `heavy`, use it as the matrix name. The rest of the input is the task.
+2. If the first word is not a matrix name, use `light`. The full input is the task.
+3. Do not ask the user for a matrix name.
 
 ## Prerequisites
 
@@ -114,12 +123,12 @@ The main thread only routes the loop. All detail stays in the state folder, so 2
 
 Start each sub-agent on its tier. `~/.agents/references/model-tiers.md` defines the tiers and their models. The matrices below define the effort level of each role.
 
-A **matrix** is a table that gives a tier and an effort level to each role. Three matrices exist: `light`, `extra`, and `heavy`. Use the matrix that Loop phase A selects. Start each sub-agent with the effort level of its row, not with the effort level of its agent definition.
+A **matrix** is a table that gives a tier and an effort level to each role. Three matrices exist: `light`, `extra`, and `heavy`. Use the matrix that the Invocation section selects. Start each sub-agent with the effort level of its row, not with the effort level of its agent definition.
 
 | Matrix | Use it for | Top tier | Cost |
 |---|---|---|---|
-| `light` | Small and clear tasks, and fast work. | Not used | Lowest |
-| `extra` | Most tasks. This is the default. | Not used | Medium |
+| `light` | Small and clear tasks, and fast work. This is the default. | Not used | Lowest |
+| `extra` | Most tasks. | Not used | Medium |
 | `heavy` | Hard or risky tasks. | `top` for the advisor | Highest |
 
 ### Matrix `light`
@@ -164,7 +173,7 @@ This matrix does not use the `top` tier.
 3. Write the approved plan to `plan.md` and the Phase 2 spec brief to `spec.md` in the state folder. If the session has no spec brief, run Phase 2 again to get it.
 4. Set `<base>` with `git merge-base HEAD <remote>/<default-branch>`.
 5. Set the round budget. Use the number that the user gives, or 10.
-6. Select the matrix. Use the matrix that the user names. If the user names none, use `extra`. Write the matrix name to `matrix.md` in the state folder.
+6. Write the matrix name from the Invocation section to `matrix.md` in the state folder.
 7. Write `ledger.md` with this header:
 
    ```markdown
