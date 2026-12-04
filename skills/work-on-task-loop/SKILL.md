@@ -11,7 +11,7 @@ Plan and implement a task or a Jira ticket through a multi-phase workflow. Phase
 
 ## Conventions
 
-1. **STOP** means that you stop and wait for user input. Show the required information, ask the question with the question tool when available, and include a recommended answer.
+1. **STOP** means that you stop and wait for user input. Show the required information, ask the question with the question tool when available, and include a recommended answer. Phase 4 has its own fixed question and no recommended answer.
 2. When you start a phase, send the message: `<phase_name> phase started`.
 3. If a rule, configuration, or missing permission blocks an action, **STOP**. Tell the user what is blocked, give the command or steps to fix it, and ask whether they resolved the problem.
 4. Sub-agent definitions live in `~/.agents/agents/`. When a phase names a sub-agent, start it with that name as the agent type. If the agent type is not available, read its definition file and do its work yourself, and tell the user that the phase ran without the sub-agent.
@@ -42,6 +42,8 @@ Extract the ticket key and any extra context from the user message:
 
 If the user request is not clear enough to identify the task, **STOP** and ask for more detail.
 
+When you identify the task, set the session title to a summary of the task in five words or fewer, if the environment lets you rename the session.
+
 ## Phase 2: Collect spec and context
 
 Start one `spec-researcher` sub-agent. Give it:
@@ -68,14 +70,24 @@ Done when all affected files, callers, and verification commands are identified.
 
 ## Phase 4: Confirm alignment with the user
 
-Before you draft the implementation plan, show the user your understanding of the task without implementation details. Send a message with these four sections:
+The purpose of this phase is to "allow user to the agents mind and thoughts". Before you draft the implementation plan, show the user your full understanding of the task, without implementation details.
 
-- **Context summary**: the number of pages, tickets, and other sources checked.
-- **Current state**: how the affected functionality works now.
-- **Problem or goal**: the missing feature, change, or bug that you will address.
-- **Expected result**: how the behavior or technical outcome will change.
+1. Send your understanding as a regular response message. Write each of these four sections in full:
+   - **Context summary**: the number of pages, tickets, and other sources checked.
+   - **Current state**: how the affected functionality works now.
+   - **Problem or goal**: the missing feature, change, or bug that you will address.
+   - **Expected result**: how the behavior or technical outcome will change.
+2. Do not put the sections in the question. Do not make the sections shorter than the understanding that they must show.
+3. After the message, **STOP** and ask this question with the question tool, word for word: "Did I understand the assignment correctly?"
+4. Give only these two answers, word for word, and no recommended answer:
+   - "Yes, continue"
+   - "No, ask me about things you could have got wrong"
+5. If the user selects "Yes, continue", go to Phase 5.
+6. If the user selects "No, ask me about things you could have got wrong", find each point of your understanding that you could have got wrong. Ask the user about each point.
+7. If the user corrects your understanding in a different answer, apply the correction.
+8. After a correction, send the four sections again as a regular response message, and ask the same question again.
 
-**STOP** and ask the user for approval or corrections. Continue to Phase 5 only after the user approves.
+Continue to Phase 5 only after the user selects "Yes, continue".
 
 ## Phase 5: Draft the implementation plan
 
@@ -117,7 +129,7 @@ The main thread only routes the loop. All detail stays in the state folder, so 2
 - Read only the header and the last five rows of `ledger.md`, and the last line of each sub-agent.
 - Do not read the round files yourself. The next sub-agent reads them.
 - Start each round with new sub-agents. Do not continue a sub-agent of an earlier round.
-- If the session lost the loop state, read `matrix.md` and the last rows of `ledger.md` again and continue from the last row.
+- If the session lost the loop state, read `task.md` of the state folder that Loop phase A selected. If it does not match the current task, select the state folder again as in Loop phase A. Then read `matrix.md` and the last rows of `ledger.md` again and continue from the last row.
 
 ## Model tiers
 
@@ -168,20 +180,27 @@ This matrix does not use the `top` tier.
 
 ## Loop phase A: Prepare the state
 
-1. Set the state folder to `<git-dir>/work-loop/<branch>`, with `/` in the branch name changed to `-`. Get `<git-dir>` with `git rev-parse --absolute-git-dir`. Git does not track this folder.
-2. If the state folder has a `ledger.md`, **STOP**. Show its last row, and ask the user whether to resume the loop or to start again.
-3. Write the approved plan to `plan.md` and the Phase 2 spec brief to `spec.md` in the state folder. If the session has no spec brief, run Phase 2 again to get it.
-4. Set `<base>` with `git merge-base HEAD <remote>/<default-branch>`.
-5. Set the round budget. Use the number that the user gives, or 10.
-6. Write the matrix name from the Invocation section to `matrix.md` in the state folder.
-7. Write `ledger.md` with this header:
+One branch can hold the loops of many tasks. Each task has its own state folder, and `task.md` in that folder identifies the task.
+
+1. Set the branch folder to `<git-dir>/work-loop/<branch>`, with `/` in the branch name changed to `-`. Get `<git-dir>` with `git rev-parse --absolute-git-dir`. Git does not track this folder.
+2. Set the task id to the Jira ticket key. If the task has no ticket key, use a kebab-case slug of three to five words from the task.
+3. Find the state folder of the current task. Read only the `task.md` of each folder in the branch folder. A folder is the state folder of the current task only if its `task.md` gives the same ticket key, or the same task description when no ticket key exists. The folder name alone does not identify the task.
+4. Ignore each other folder in the branch folder. Do not read its other files, do not resume its loop, and do not tell the user about it. A `ledger.md` directly in the branch folder has an old layout. Ignore it too.
+5. If the state folder of the current task has a `ledger.md`, **STOP**. Show its `task.md` and its last ledger row, and ask the user whether to resume the loop or to start again.
+6. If no state folder of the current task exists, set the state folder to `<branch folder>/<task id>`. If that folder exists for a different task, add `-2`, `-3`, or a higher number to the folder name.
+7. Write `task.md` to the state folder with the ticket key or `none`, the ticket summary, and the task input in the user's words.
+8. Write the approved plan to `plan.md` and the Phase 2 spec brief to `spec.md` in the state folder. If the session has no spec brief, run Phase 2 again to get it.
+9. Set `<base>` with `git merge-base HEAD <remote>/<default-branch>`.
+10. Set the round budget. Use the number that the user gives, or 10.
+11. Write the matrix name from the Invocation section to `matrix.md` in the state folder.
+12. Write `ledger.md` with this header:
 
    ```markdown
    | Round | Tree | Open | New | Persisting | Fixed | Reopened | Age | Checks | Progress |
    |---|---|---|---|---|---|---|---|---|---|
    ```
 
-Done when `plan.md`, `spec.md`, `matrix.md`, and `ledger.md` exist and `<base>` resolves.
+Done when `task.md`, `plan.md`, `spec.md`, `matrix.md`, and `ledger.md` exist and `<base>` resolves.
 
 ## Loop phase B: Run one round
 
