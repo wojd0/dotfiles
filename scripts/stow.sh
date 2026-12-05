@@ -41,11 +41,13 @@ mkdir -p "$HOME/.agents"
 stow --adopt -t "$HOME/.agents" .agents
 
 link_agent_compatibility_path() {
-  provider_dir="$1"
-  source_name="$2"
-  link_name="$3"
-  source_path="$HOME/.agents/$source_name"
-  link_path="$HOME/$provider_dir/$link_name"
+  local provider_dir="$1"
+  local source_name="$2"
+  local link_name="$3"
+  local source_path="$HOME/.agents/$source_name"
+  local link_path="$HOME/$provider_dir/$link_name"
+  local relative_prefix="../"
+  local remaining="$provider_dir"
 
   if [ ! -e "$source_path" ]; then
     echo "error: canonical agent path $source_path is missing" >&2
@@ -68,7 +70,12 @@ link_agent_compatibility_path() {
     exit 1
   fi
 
-  ln -s "../.agents/$source_name" "$link_path"
+  while [[ "$remaining" == */* ]]; do
+    relative_prefix="../$relative_prefix"
+    remaining="${remaining#*/}"
+  done
+
+  ln -s "${relative_prefix}.agents/$source_name" "$link_path"
 }
 
 link_agent_compatibility_path ".claude" "rules" "rules"
@@ -76,6 +83,9 @@ link_agent_compatibility_path ".claude" "skills" "skills"
 link_agent_compatibility_path ".claude" "agents" "agents"
 link_agent_compatibility_path ".claude" "AGENTS.md" "CLAUDE.md"
 link_agent_compatibility_path ".codex" "agents" "agents"
+link_agent_compatibility_path ".gemini/config" "rules" "rules"
+link_agent_compatibility_path ".gemini/config" "skills" "skills"
+link_agent_compatibility_path ".gemini/config" "AGENTS.md" "AGENTS.md"
 
 prepare_secrets_file() {
   local template="userconfig/local/.secrets.example"
