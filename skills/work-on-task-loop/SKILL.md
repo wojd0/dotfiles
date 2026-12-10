@@ -42,7 +42,7 @@ Extract the ticket key and any extra context from the user message:
 
 If the user request is not clear enough to identify the task, **STOP** and ask for more detail.
 
-When you identify the task, set the session title to a summary of the task in five words or fewer, if the environment lets you rename the session.
+If the environment lets you rename the session, set the session title to a summary of the task topic. Use five words or fewer.
 
 ## Phase 2: Collect spec and context
 
