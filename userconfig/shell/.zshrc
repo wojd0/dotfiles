@@ -279,6 +279,18 @@ if (( $+commands[ng] )); then
   unset ng_completion_cache
 fi
 
+# Load pnpm autocompletion.
+pnpm_bin="${commands[pnpm]:-$PNPM_HOME/bin/pnpm}"
+if [[ -x "$pnpm_bin" ]]; then
+  pnpm_completion_cache="$ZSH_CACHE_DIR/pnpm-completion.zsh"
+  if [[ ! -s "$pnpm_completion_cache" || "$pnpm_bin" -nt "$pnpm_completion_cache" ]]; then
+    "$pnpm_bin" completion zsh 2>/dev/null | sed 's/=zsh pnpm completion-server/=zsh command pnpm completion-server/' >| "$pnpm_completion_cache"
+  fi
+  [[ -s "$pnpm_completion_cache" ]] && source "$pnpm_completion_cache"
+  unset pnpm_completion_cache
+fi
+unset pnpm_bin
+
 prompt_git_line() {
   local branch
   branch=$(git_current_branch) || return
