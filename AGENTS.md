@@ -16,6 +16,30 @@ This repository manages public-safe dotfiles with GNU Stow. Top-level folders ho
 
 Keep new configuration in the appropriate Stow package and preserve its intended home-directory path.
 
+## Setup Script Behavior
+
+`README.md` holds only the user setup steps. Keep the script details in this section. If you change a setup command or what a setup changes on the machine, update `README.md` too.
+
+- `scripts/install.sh` uses the first package manager that it finds: Homebrew, then APT, then winget on Windows only. With APT, it installs Bun with the official install script. Winget does not supply GNU Stow, Zsh, or pre-commit. If the script finds no package manager, it installs Homebrew. It keeps an existing Oh My Zsh installation, and you can run it again safely.
+- `userconfig/shell/.oh-my-zsh-plugins` declares the Oh My Zsh plugins, one for each line: a name, and a Git URL for a plugin that Oh My Zsh does not bundle. `scripts/oh-my-zsh.sh` validates the list and clones the external plugins. `.zshrc` makes its `plugins` array from the same ordered list.
+- `scripts/stow.sh` does all dotfile and skill setup. It runs the agent verification before it links the skills. It creates `~/.secrets` from `userconfig/local/.secrets.example` only when the file is missing, and keeps an existing file or symbolic link.
+- `scripts/update.sh` stops on local changes, then runs `git pull --rebase`. If the install files changed, it runs `setup.sh`. Otherwise, it runs `stow.sh`, and runs `cron.sh` when `userconfig/cron/` changed. Then it runs the agent verification.
+- `scripts/cloud-setup.sh` links `~/.agents` to `.agents` and makes the Claude compatibility links. It does not install packages, Stow the home-directory packages, or install cron jobs. A cloud environment keeps the result, so a new push arrives only when the environment runs its setup script again.
+- `scripts/sync-agents.ps1` installs only the agent configuration on Windows. It runs `git pull --ff-only` on a clean tree, unless you give `-NoPull`. It makes junctions for directories and hard links for files, so it needs no administrator rights. It moves a changed file that it does not manage to `<name>.bak-<timestamp>`, and skips a skill directory that another installer owns.
+- `scripts/setup-gpg-signing.sh` writes the Git identity to `~/.gitconfig.local`, authenticates the GitHub CLI when necessary, uploads the public key, and verifies it with a temporary signed commit. On macOS, it configures `pinentry-mac`. On Linux, it selects an installed pinentry program. It disables GPG agent and Keychain passphrase caching. Git has no absolute `gpg.program`, so each environment finds its own `gpg`. The input `q` stops the script at each prompt.
+- `scripts/cron.sh` writes `userconfig/cron/crontab` into the user crontab between `# BEGIN dotfiles cron` and `# END dotfiles cron`, and keeps all other entries. The block sets `DOTFILES_DIR` and `DOTFILES_LOG_DIR` (`~/.local/state/dotfiles`), and jobs append output to `cron.log` there.
+- `userconfig/cron/clean-tmp-codebases.sh` runs at 10:00 and 16:00. It removes each clone or worktree in `~/d/.tmp-codebases` whose top directory is older than 3 days, then the empty parent directories. It removes worktrees with `git worktree remove --force`, and keeps a locked worktree.
+- `scripts/docker-test.sh shell` runs the setup in the container and then opens an interactive Zsh shell.
+- Zsh writes the non-empty `GITHUB_USERNAME` and `GITHUB_EMAIL` values from `~/.secrets` to `~/.gitconfig.local` as the Git `user.name` and `user.email`. `GITHUB_USERNAME` is also the GitHub Packages user name.
+
+## Agent Configuration
+
+- The Stow script and the agent-only scripts make compatibility links: `~/.claude/rules`, `~/.claude/skills`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` point to `.agents`, and `~/.codex/agents` points to `.agents/agents`. Claude does not read `.agents` directly.
+- Setup does not download the skills in `skills-lock.json`, because they are tracked.
+- To add or update a third-party skill, run `bun x skills add <source> -a codex -a claude-code` or `bun x skills update` at the repository root. Then commit `.agents/skills`, `.claude/skills`, and `skills-lock.json`.
+- `./scripts/verify-agents.sh` fails if a tracked skill is not in `skills-lock.json` or `skills/`, or if a link is missing.
+- A skill that reads `~/.agents/references` or `~/.agents/agents` does not work after an install with `npx skills`. If you add this dependency to a skill, add the skill to the list in the "Getting skills" section of `README.md`.
+
 ## Build, Test, and Development Commands
 
 There is no compilation step. Validate changes from the repository root:
