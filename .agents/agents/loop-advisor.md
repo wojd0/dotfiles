@@ -1,6 +1,6 @@
 ---
 name: loop-advisor
-description: Read-only advisor for the work-on-task-loop skill. Gets a loop that stopped making progress, finds the cause of the dead end from the loop state folder, and returns a strategy or the questions that the user must answer.
+description: Read-only advisor for the implementation-loop skill. Gets a loop that stopped making progress, finds the cause of the dead end from the loop state folder, and returns a strategy or the questions that the user must answer.
 disallowedTools: Edit, NotebookEdit
 model: fable
 effort: high

@@ -1,12 +1,13 @@
 ---
 name: work-on-task
-description: Multi-phase workflow to research, plan, implement, and contribute a task or Jira ticket.
+description: Research a task or Jira ticket, collect its spec, and write an implementation plan with acceptance criteria. It does not change code.
 disable-model-invocation: true
+argument-hint: "[light|extra|heavy] <task, ticket key, or Jira link>"
 ---
 
-# Plan and implement a task
+# Research and plan a task
 
-Plan and implement a task or a Jira ticket through a multi-phase workflow.
+Research a task or a Jira ticket, and write its spec and its implementation plan. This skill does not change code, create branches, or commit. The plan goes to the task state folder, where the `implementation-loop` skill can read it later.
 
 ## Conventions
 
@@ -15,13 +16,35 @@ Plan and implement a task or a Jira ticket through a multi-phase workflow.
 3. If a rule, configuration, or missing permission blocks an action, **STOP**. Tell the user what is blocked, give the command or steps to fix it, and ask whether they resolved the problem.
 4. Sub-agent definitions live in `~/.agents/agents/`. When a phase names a sub-agent, start it with that name as the agent type. If the agent type is not available, read its definition file and do its work yourself, and tell the user that the phase ran without the sub-agent.
 
+## Invocation
+
+The skill takes this input: `[light|extra|heavy] <task>`.
+
+1. If the first word of the input is `light`, `extra`, or `heavy`, use it as the matrix name. The rest of the input is the task.
+2. If the first word is not a matrix name, use `light`. The full input is the task.
+3. Do not ask the user for a matrix name.
+
+## Model tiers
+
+Start each sub-agent on the tier and effort level of its row in the selected matrix. `~/.agents/references/model-tiers.md` defines the tiers and their models. The effort level of the row replaces the effort level of the agent definition.
+
+| Matrix | Use it for | Cost |
+|---|---|---|
+| `light` | Small and clear tasks. This is the default. | Lowest |
+| `extra` | Most tasks, and tasks with many sources. | Medium |
+| `heavy` | Hard, risky, or unclear tasks. | Highest |
+
+| Role | `light` | `extra` | `heavy` |
+|---|---|---|---|
+| Main thread that plans | `standard`, `low` | `standard`, `medium` | `deep`, `medium` |
+| `spec-researcher` | `standard`, `medium` | `deep`, `medium` | `deep`, `high` |
+| Codebase research sub-agents | `standard`, `low` | `standard`, `medium` | `deep`, `high` |
+
 ## Prerequisites
 
 1. Verify that the user gave a ticket key, a Jira link, or a clear task description. If not, **STOP** and ask for it.
 2. When the task references Jira or Confluence, run one small read with the Atlassian MCP to confirm access.
 3. Run `git fetch --prune origin` to confirm access to the GitHub remote.
-4. Verify that the working tree is clean. If not, **STOP** and ask the user how to proceed.
-5. If the repository sits on its default base branch (`main`, `develop`, or equivalent), run `git pull --ff-only`.
 
 ## Phase 1: Identify the ticket
 
@@ -59,23 +82,38 @@ Run one or more research sub-agents to inspect the codebase and find the require
 
 Done when all affected files, callers, and verification commands are identified.
 
-## Phase 4: Confirm alignment with the user
+## Phase 4: Draft the plan
 
-Before you draft the implementation plan, show the user your understanding of the task without implementation details. Send a message with these four sections:
+Write the plan with these sections:
 
+- **Files to change**: each file, with one line on the change.
+- **Steps**: the ordered implementation steps.
+- **Acceptance criteria**: each observable result that shows that the task is done. Start from the acceptance criteria of the spec brief, and add each criterion that a requirement of the brief needs. Make each criterion checkable, and give its source.
+- **Verification**: the commands that check the change.
+
+Done when each requirement of the spec brief has a step and an acceptance criterion.
+
+## Phase 5: Write the handoff
+
+1. Find the state folder as in `~/.agents/references/task-state.md`.
+2. Write `task.md`, `spec.md`, and `plan.md` to the state folder. Replace the earlier files of the same task.
+3. Make the first line of `plan.md` the absolute path of the state folder, in this format: ``State folder: `<absolute path>` ``.
+
+Done when the three files exist.
+
+## Phase 6: Show the result
+
+Send one regular response message with these sections, each in full:
+
+- **State folder**: the absolute path of the state folder, as the first line of the message.
 - **Context summary**: the number of pages, tickets, and other sources checked.
 - **Current state**: how the affected functionality works now.
-- **Problem or goal**: the missing feature, change, or bug that you will address.
+- **Problem or goal**: the missing feature, change, or bug that the plan addresses.
 - **Expected result**: how the behavior or technical outcome will change.
+- **Plan**: the plan from Phase 4.
 
-**STOP** and ask the user for approval or corrections. Continue to Phase 5 only after the user approves.
+End the message after the last section. The user decides the next step.
 
-## Phase 5: Draft the implementation plan
+### Feedback on the plan
 
-Write a structured implementation plan covering the files to change, the steps to execute, and the verification commands to run.
-
-Add this exact line at the end of the plan:
-
-> When you start the implementation, read and follow `~/.agents/skills/work-on-task/references/implementation.md`.
-
-Present the plan to the user. When the user approves the plan for implementation in the same session, read and follow [`references/implementation.md`](references/implementation.md).
+If the user's feedback shows a gap, or you find something that you missed, go back to Phase 2 or Phase 3. Research only that point, but research it deeply. Then update only the plan items that the findings change, and keep the rest of the plan.

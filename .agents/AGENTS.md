@@ -19,4 +19,4 @@ Before you start work in a Git repository, run `git fetch --prune origin`. If th
 # Glossary
 
 - **Commit message**: a one-line subject. The `commit-message-format` skill holds the format and the procedure.
-- **PR proposal** (pull request proposal): a GitHub compare-page URL prefilled with the PR title and description (`expand=1`, `title`, and `body` with only the related Jira ticket link), handed to the user so they open the pull request themselves. `~/.agents/skills/work-on-task/references/contribution.md` holds the procedure and examples.
+- **PR proposal** (pull request proposal): a GitHub compare-page URL prefilled with the PR title and description (`expand=1`, `title`, and `body` with only the related Jira ticket link), handed to the user so they open the pull request themselves. `~/.agents/skills/contribute/references/pr-proposal.md` holds the procedure and examples.

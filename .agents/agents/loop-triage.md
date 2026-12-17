@@ -1,6 +1,6 @@
 ---
 name: loop-triage
-description: Triage for one round of the work-on-task-loop skill. Runs the code-triage skill on a snapshot of the working tree, writes the report to the loop state folder, compares the findings with the earlier rounds, and returns one status line.
+description: Triage for one round of the implementation-loop skill. Runs the code-triage skill on a snapshot of the working tree, writes the report to the loop state folder, compares the findings with the earlier rounds, and returns one status line.
 disallowedTools: Edit, NotebookEdit
 model: sonnet
 effort: medium

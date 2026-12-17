@@ -45,7 +45,7 @@ Ask for approval before starting. Done when the user approves the split plan.
   ```
 
 - For each approved slice, create a branch from the right base, stage and commit only the planned files or hunks with the `commit-message-format` skill, and push the branch.
-- Return a PR proposal (compare URL as in `~/.agents/skills/work-on-task/references/contribution.md`) for each slice, unless the user explicitly asks to create the pull requests directly (in which case, put only the related Jira ticket link in the PR body).
+- Return a PR proposal (compare URL as in `~/.agents/skills/contribute/references/pr-proposal.md`) for each slice, unless the user explicitly asks to create the pull requests directly (in which case, put only the related Jira ticket link in the PR body).
 
 Done when each approved slice is committed on its branch, pushed to the remote, and has its PR proposal or PR URL.
 
