@@ -63,7 +63,7 @@ install_brew() {
 }
 
 install_with_brew() {
-  local dependencies=(stow bun pre-commit gh fzf gnupg jq zsh)
+  local dependencies=(stow bun pnpm pre-commit gh fzf gnupg jq zsh)
 
   if [ "$OS_NAME" = "Darwin" ]; then
     dependencies+=(pinentry-mac)
@@ -83,6 +83,17 @@ install_bun_script() {
   export PATH="$HOME/.bun/bin:$PATH"
 }
 
+install_pnpm_script() {
+  if command -v pnpm >/dev/null 2>&1; then
+    return
+  fi
+
+  echo "Installing pnpm."
+  curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -
+  export PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
+  export PATH="$PNPM_HOME/bin:$PATH"
+}
+
 install_with_apt() {
   local root_command=(env DEBIAN_FRONTEND=noninteractive)
   local dependencies=(ca-certificates curl git unzip stow pre-commit gh fzf gnupg jq zsh pinentry-curses)
@@ -94,12 +105,13 @@ install_with_apt() {
   "${root_command[@]}" apt-get update
   "${root_command[@]}" apt-get install --yes "${dependencies[@]}"
   install_bun_script
+  install_pnpm_script
 }
 
 install_with_winget() {
   local winget
   local package_id
-  local dependencies=(Git.Git GitHub.cli junegunn.fzf jqlang.jq GnuPG.GnuPG Oven-sh.Bun)
+  local dependencies=(Git.Git GitHub.cli junegunn.fzf jqlang.jq GnuPG.GnuPG Oven-sh.Bun pnpm.pnpm)
 
   winget="$(winget_command)"
   for package_id in "${dependencies[@]}"; do

@@ -49,7 +49,7 @@ Use this setup on macOS or Linux.
 
 The setup script does these steps:
 
-- It installs GNU Stow, Bun, pre-commit, the GitHub CLI, GnuPG, `fzf`, `jq`, Oh My Zsh, and the Oh My Zsh plugins. It uses Homebrew or APT. If it finds no package manager, it installs Homebrew.
+- It installs GNU Stow, Bun, pnpm, pre-commit, the GitHub CLI, GnuPG, `fzf`, `jq`, Oh My Zsh, and the Oh My Zsh plugins. It uses Homebrew or APT. If it finds no package manager, it installs Homebrew.
 - It links the Zsh startup files, the global Git configuration, and the `.npmrc` file into your home directory.
 - It links `~/.agents` to the repository, links the rules, skills, sub-agents, and `CLAUDE.md` into `~/.claude`, and links the sub-agents into `~/.codex`.
 - It creates `~/.secrets` from a template if the file is missing. Zsh reads this file at startup.
