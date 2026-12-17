@@ -16,7 +16,7 @@ param([switch]$NoPull)
 
 $ErrorActionPreference = 'Stop'
 
-$Repo = Split-Path -Parent $PSScriptRoot
+$Repo = $PSScriptRoot
 $Agents = Join-Path $Repo '.agents'
 $HomeAgents = Join-Path $HOME '.agents'
 $Manifest = Join-Path $HomeAgents '.dotfiles-sync'

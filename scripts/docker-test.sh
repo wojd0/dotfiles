@@ -21,7 +21,7 @@ case "${1:-test}" in
     container_command=()
     ;;
   shell)
-    container_command=(bash -lc 'git clone /tmp/dotfiles-src "$HOME/dotfiles" && cd "$HOME/dotfiles" && ./setup.sh && exec zsh -i')
+    container_command=(bash -lc 'git clone /tmp/dotfiles-src "$HOME/dotfiles" && cd "$HOME/dotfiles" && ./install.sh && exec zsh -i')
     ;;
   -h|--help)
     usage

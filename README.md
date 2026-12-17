@@ -38,10 +38,10 @@ Use this setup on macOS or Linux.
    git clone https://github.com/wojd0/dotfiles.git ~/dotfiles
    ```
 
-2. Run the setup script:
+2. Run the install script:
 
    ```bash
-   ~/dotfiles/setup.sh
+   ~/dotfiles/install.sh
    ```
 
 3. Fill in the values in `~/.secrets`.
@@ -57,34 +57,13 @@ The setup script does these steps:
 
 CAUTION: Make sure that you agree with the global agent rules in [`.agents/rules`](.agents/rules) and [`.agents/AGENTS.md`](.agents/AGENTS.md). They apply to all your agent sessions.
 
-### Update
-
-```bash
-~/dotfiles/scripts/update.sh
-```
-
-The script pulls the latest changes and applies only the parts that changed. It stops if the working tree has local changes.
-
 ### GPG commit signing
 
 ```bash
-~/dotfiles/scripts/setup-gpg-signing.sh
+~/dotfiles/gpg-signing.sh
 ```
 
 Run the script on the host, not in a dev container. The menu can create, register, remove, or configure a signing key. Each signing operation asks for the passphrase again, because the setup turns off passphrase caching.
-
-## Claude Code cloud environment
-
-A cloud session does not read your local `~/.claude` directory. Put these lines in the setup script field of the cloud environment:
-
-```bash
-#!/bin/bash
-set -euo pipefail
-git clone --depth 1 https://github.com/wojd0/dotfiles.git "$HOME/dotfiles"
-"$HOME/dotfiles/scripts/cloud-setup.sh"
-```
-
-The script links only the agent configuration.
 
 ## Contributing
 
