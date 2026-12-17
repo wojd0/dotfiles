@@ -1,6 +1,6 @@
 ---
 name: loop-implementer
-description: Implementer for one round of the work-on-task-loop skill. Reads the plan, the spec brief, and the confirmed findings of the last round from the loop state folder, changes the code, runs the checks, and returns one status line.
+description: Implementer for one round of the implementation-loop skill. Reads the plan, the spec brief, and the confirmed findings of the last round from the loop state folder, changes the code, runs the checks, and returns one status line.
 model: sonnet
 effort: medium
 ---
