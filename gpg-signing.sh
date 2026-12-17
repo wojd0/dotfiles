@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 LOCAL_GIT_CONFIG="$HOME/.gitconfig.local"
 TEMP_DIR=""
 
@@ -597,19 +597,18 @@ generate_key() {
 
 github_key_exists() {
   fingerprint="$1"
-
-  [ -n "$(github_key_database_id "$fingerprint")" ]
+  [ -n "$(github_key_id "$fingerprint")" ]
 }
 
-github_key_database_id() {
+github_key_id() {
   fingerprint="$1"
   key_id="${fingerprint: -16}"
 
   gh api --paginate user/gpg_keys \
-    --jq '.[] | [.id, .key_id] | @tsv' |
+    --jq '.[] | .key_id' |
     awk -v expected="$key_id" '
-      toupper($2) == toupper(expected) {
-        print $1
+      toupper($0) == toupper(expected) {
+        print $0
         exit
       }
     '
@@ -789,9 +788,9 @@ remove_signing_key() {
   fi
 
   ensure_github_auth
-  github_key_id="$(github_key_database_id "$SELECTED_FINGERPRINT")"
-  if [ -n "$github_key_id" ]; then
-    gh gpg-key delete "$github_key_id" --yes
+  key_id="$(github_key_id "$SELECTED_FINGERPRINT")"
+  if [ -n "$key_id" ]; then
+    gh gpg-key delete "$key_id" --yes
     echo "Removed the GPG key from GitHub."
   else
     echo "The GPG key was not registered with GitHub."
