@@ -53,7 +53,7 @@ install_brew() {
   esac
 
   echo "No supported package manager found. Homebrew will now be installed."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  env -u INTERACTIVE NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" </dev/null
   load_brew
 
   if ! command -v brew >/dev/null 2>&1; then
@@ -96,7 +96,7 @@ install_pnpm_script() {
 
 install_with_apt() {
   local root_command=(env DEBIAN_FRONTEND=noninteractive)
-  local dependencies=(ca-certificates curl git unzip stow pre-commit gh fzf gnupg jq zsh pinentry-curses)
+  local dependencies=(ca-certificates cron curl git unzip stow pre-commit gh fzf gnupg jq zsh pinentry-curses)
 
   if [ "$(id -u)" -ne 0 ]; then
     root_command=(sudo "${root_command[@]}")

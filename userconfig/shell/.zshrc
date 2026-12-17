@@ -208,7 +208,7 @@ ZSH_THEME_GIT_PROMPT_DIRTY=" %F{red}✗%f"
 ZSH_THEME_GIT_PROMPT_CLEAN=" %F{green}✓%f"
  
 # pnpm
-export PNPM_HOME="/Users/wojciech.duda/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
