@@ -1,6 +1,3 @@
-.git
-/.agents/skills
-
 userconfig/local/.zshrc.local
 userconfig/local/.gitconfig.local
 userconfig/local/.secrets

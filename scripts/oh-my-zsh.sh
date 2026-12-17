@@ -47,5 +47,5 @@ while read -r plugin_name plugin_repository extra; do
   fi
 
   echo "Installing the $plugin_name Oh My Zsh plugin."
-  git clone --depth 1 "$plugin_repository" "$plugin_dir"
+  GIT_TERMINAL_PROMPT=0 git clone --depth 1 "$plugin_repository" "$plugin_dir"
 done < "$PLUGIN_FILE"
