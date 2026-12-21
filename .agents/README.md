@@ -10,4 +10,4 @@ This root directory is the canonical runtime source for portable agent configura
 - `mcp.json` contains shared MCP configuration.
 
 The Stow script creates Claude compatibility links at `~/.claude/rules`,
-`~/.claude/skills`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` (to `AGENTS.md`), and a Codex compatibility link at `~/.codex/agents`. No provider-specific configuration is maintained separately.
+`~/.claude/skills`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` (to `AGENTS.md`), a Codex compatibility link at `~/.codex/agents`, and Gemini compatibility links for `rules`, `skills`, and `AGENTS.md` in `~/.gemini/config`. `scripts/claude-settings.sh` keeps the settings that apply only to Claude Code.

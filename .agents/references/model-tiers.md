@@ -1,6 +1,6 @@
 # Model tiers
 
-A skill names a **tier** for each role, not a model. This file is the single source of truth for the tiers and their models. A skill sets the effort level of each role. The `effort` key in an agent definition in `~/.agents/agents/` is only a default, which the skill overrides.
+A skill names a **tier** for each role, not a model. This file is the single source of truth for the tiers and their models. A skill sets the effort level of each role. The `model` and `effort` keys in an agent definition in `~/.agents/agents/` are only defaults, which the skill overrides.
 
 ## Tiers
 
@@ -27,6 +27,6 @@ The Claude and GPT cells are model names without a version. Use the latest versi
 ## Rules for a skill
 
 1. Write the tier of each role in the skill, such as "start the `loop-implementer` sub-agent (`standard` tier)".
-2. If a role has no agent definition, and the runtime lets you select the model of a new sub-agent, select the model of the tier from the models table. Use the column of the model family that the runtime runs.
+2. If the runtime lets you select the model of a new sub-agent, select the model of the tier from the models table. Use the column of the model family that the runtime runs.
 3. If the runtime cannot select a model or an effort level, start the sub-agent with the parent settings and continue.
 4. To move a role one tier up for one run, select the model of the higher tier and the effort that the skill gives when you start the sub-agent. Do not change the agent definition.

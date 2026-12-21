@@ -12,7 +12,7 @@ This directory holds the license of each third-party source that the repository 
 | `.agents/skills/refactoring/` | [ciembor/agent-rules-books](https://github.com/ciembor/agent-rules-books) `refactoring/` | MIT | Copyright (c) 2026 Maciej Ciemborowicz | [ciembor-agent-rules-books.txt](ciembor-agent-rules-books.txt) |
 | `userconfig/shell/.zshrc` (parts) | [ohmyzsh/ohmyzsh](https://github.com/ohmyzsh/ohmyzsh) `templates/zshrc.zsh-template` | MIT | Copyright (c) 2009-2026 Robby Russell and contributors | [ohmyzsh-ohmyzsh.txt](ohmyzsh-ohmyzsh.txt) |
 
-`skills/coding-principles/` is a changed copy of the upstream skill. The `name`, the description, and the top heading are different. The other text is the same as the upstream text.
+`skills/coding-principles/` is a changed copy of the upstream skill. The `name`, the description, the top heading, and the Practice section are different. The other text is the same as the upstream text.
 
 `skills-lock.json` records the upstream path of each lock-managed skill in `.agents/skills/`.
 

@@ -95,4 +95,3 @@ alwaysApply: true
 ## Package & Rebasing
 
 - Double-check `package.json` and `package-lock.json` after rebasing for unintended version downgrades or duplicate entries
-- Review diffs carefully before submitting — especially after rebasing large branches

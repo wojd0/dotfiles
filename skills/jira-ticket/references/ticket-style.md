@@ -23,7 +23,7 @@ Use these rules with the latest 20-ticket review and the target bucket. The user
 
 ## Acceptance criteria
 
-Always include the list required by the user, even when similar old tickets omit it. Write observable results with one result per item. The two populated criteria fields in the sample use bullet lists. Empty Given/When/Then prompts are template text, not a style rule.
+Always include the list required by the user, even when similar old tickets omit it. Write observable results with one result per item. Use a bullet list. Empty Given/When/Then prompts are template text, not a style rule.
 
 For example, use a short task statement followed by criteria such as:
 

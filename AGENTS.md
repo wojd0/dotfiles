@@ -9,7 +9,7 @@ This repository manages public-safe dotfiles with GNU Stow. Top-level folders ho
   - `userconfig/git/`: global Git configuration, ignore rules, and commit template.
   - `userconfig/local/`: tracked, public-safe machine configuration plus gitignored secrets; only secrets use a tracked `.example` template.
   - `userconfig/cron/`: crontab entries and the jobs they run; `scripts/cron.sh` installs them into the user crontab. Jobs run with cron's `PATH=/usr/bin:/bin`, so `env bash` resolves to Bash 3.2 on macOS.
-- `.agents/`: canonical portable instructions (`AGENTS.md`), rules, generated skills, sub-agent definitions, shared skill references, and MCP configuration. Put a procedure that several skills need in `.agents/references/` and point each skill at its `~/.agents/references/` path. Put each sub-agent in `.agents/agents/` as a Claude Code `<name>.md` file and a Codex `<name>.toml` role file that points to the Markdown file.
+- `.agents/`: canonical portable instructions (`AGENTS.md`), rules, tracked skills, sub-agent definitions, shared skill references, and MCP configuration. Put a procedure that several skills need in `.agents/references/` and point each skill at its `~/.agents/references/` path. Put each sub-agent in `.agents/agents/` as a Claude Code `<name>.md` file and a Codex `<name>.toml` role file that points to the Markdown file.
 - `skills/`: tracked custom skill sources linked into `.agents/skills`. The skills in `skills-lock.json` are tracked as real directories in `.agents/skills` and linked from `.claude/skills`.
 - `licenses/`: the license of each third-party source that the repository contains now or contained in its commit history. `licenses/README.md` maps each repository path to its upstream, license, and license file. If you add, change, or remove third-party content, update `licenses/README.md` and add the upstream license text as `licenses/<owner>-<repo>.txt`.
 - `scripts/`: `install.sh` dependencies for package installation, Stow, cron, Claude Code settings (`claude-settings.sh` merges the `env` values and the MCP settings into `~/.claude/settings.json`: no claude.ai connectors and no browser-use plugin. Each project keeps its MCP servers in its own `.mcp.json`), Docker test (`docker-test.sh`), and agent-verification utilities. Standalone scripts (`install.sh`, `gpg-signing.sh`, and `win-agents.ps1`) live at the repository root.
@@ -32,7 +32,7 @@ Keep new configuration in the appropriate Stow package and preserve its intended
 
 ## Agent Configuration
 
-- The Stow script and the agent-only scripts make compatibility links: `~/.claude/rules`, `~/.claude/skills`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` point to `.agents`, and `~/.codex/agents` points to `.agents/agents`. Claude does not read `.agents` directly.
+- `scripts/stow.sh` and `win-agents.ps1` make compatibility links: `~/.claude/rules`, `~/.claude/skills`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` point to `.agents`, `~/.codex/agents` points to `.agents/agents`, and `rules`, `skills`, and `AGENTS.md` in `~/.gemini/config` point to `.agents`. Claude does not read `.agents` directly.
 - Setup does not download the skills in `skills-lock.json`, because they are tracked.
 - To add or update a third-party skill, run `bun x skills add <source> -a codex -a claude-code` or `bun x skills update` at the repository root. Then commit `.agents/skills`, `.claude/skills`, and `skills-lock.json`.
 - `./scripts/verify-agents.sh` fails if a tracked skill is not in `skills-lock.json` or `skills/`, or if a link is missing.
@@ -43,7 +43,7 @@ Keep new configuration in the appropriate Stow package and preserve its intended
 There is no compilation step. Validate changes from the repository root:
 
 - `./scripts/stow.sh`: prepare the home-directory secrets file, link the `shell`, `git`, and `local` packages, and Stow `.agents` contents into `$HOME/.agents`.
-- `stow -n -t "$HOME" shell git && stow -n -t "$HOME/.agents" .agents && stow -n --ignore='\.example$' --ignore='^\.secrets$' -d userconfig -t "$HOME" local`: preview links and detect conflicts without changing files.
+- `stow -n -d userconfig -t "$HOME" shell git && stow -n -t "$HOME/.agents" .agents && stow -n --ignore='\.example$' --ignore='^\.secrets$' -d userconfig -t "$HOME" local`: preview links and detect conflicts without changing files.
 - `./scripts/verify-agents.sh`: confirm the canonical agent layout and custom-skill links are valid.
 - `./scripts/docker-test.sh`: run setup and validation in a clean Linux container.
 

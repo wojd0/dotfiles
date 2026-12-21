@@ -73,7 +73,7 @@ Done when you have the spec brief. If the brief lists blocked sources, **STOP**,
 
 ## Phase 3: Research the codebase
 
-Run one or more research sub-agents to inspect the codebase and find the required changes:
+Find the required changes in the codebase. Do the research yourself when a few searches and file reads cover it. If the task touches large, independent areas, run one research sub-agent for each area:
 
 - find the affected files and their callers;
 - check usages in tests, stories, showcases, and demos;

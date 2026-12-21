@@ -128,23 +128,16 @@ Every time you are asked to make a change follow:
 
 # Practice
 
-## Keep a Log
+## Report the Result
 
-* Keep a log of every action you take and the reason you took it.
-* Report that log upon completion.
+* At the end, report what you changed, why, and how you checked it.
 
 ## Guard the Context Window
 
-* Keep the main thread small.
-* Send the bulk elsewhere, and keep the summary.
+* Read files and make edits in the main thread when a few tool calls are sufficient.
+* Use a sub-agent for large, independent work, such as a wide multi-file investigation. Ask it for a compact summary.
 
 ## Worktree Cleanup
 
 * Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk.
 * Uncommitted work waits for a decision.
-
-## Commit and Push
-
-* Commit often, in small ordered commits.
-* Each commit says why, what changed, and how you proved it.
-* Push to the main line at the end.
