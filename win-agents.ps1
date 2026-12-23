@@ -3,7 +3,7 @@
   Sync the AI agent configuration (rules, skills, sub-agents, MCP) from this repository into the home directory on Windows.
 
 .DESCRIPTION
-  Links the contents of .agents and skills into ~/.agents, ~/.claude, ~/.codex, and ~/.gemini/config.
+  Links the contents of .agents and skills into ~/.agents, ~/.claude, ~/.codex, ~/.copilot, and ~/.gemini/config.
   It checks that the tracked skills from skills-lock.json are present first.
   It does not install packages and does not touch the shell, git, local, or cron packages.
   Directories become junctions and files become hard links, so no administrator rights are needed.
@@ -136,8 +136,9 @@ $skills = @(Get-ChildItem -Directory (Join-Path $Agents 'skills')) +
 
 $claude = Join-Path $HOME '.claude'
 $codex = Join-Path $HOME '.codex'
+$copilot = Join-Path $HOME '.copilot'
 $geminiConfig = Join-Path $HOME '.gemini\config'
-New-Item -ItemType Directory -Force $HomeAgents, $claude, $codex, $geminiConfig | Out-Null
+New-Item -ItemType Directory -Force $HomeAgents, $claude, $codex, $copilot, $geminiConfig | Out-Null
 
 foreach ($entry in Get-ChildItem -Force $Agents) {
   if ($entry.Name -eq 'skills') { continue }
@@ -151,6 +152,8 @@ Sync-Item (Join-Path $Agents 'AGENTS.md') (Join-Path $claude 'CLAUDE.md')
 Sync-Skills (Join-Path $claude 'skills')
 
 Sync-Item (Join-Path $Agents 'agents') (Join-Path $codex 'agents')
+
+Sync-Item (Join-Path $Agents 'AGENTS.md') (Join-Path $copilot 'copilot-instructions.md')
 
 Sync-Item (Join-Path $Agents 'rules') (Join-Path $geminiConfig 'rules')
 Sync-Item (Join-Path $Agents 'AGENTS.md') (Join-Path $geminiConfig 'AGENTS.md')

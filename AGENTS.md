@@ -33,7 +33,7 @@ Keep new configuration in the appropriate Stow package and preserve its intended
 
 ## Agent Configuration
 
-- `scripts/stow.sh` and `win-agents.ps1` make compatibility links: `~/.claude/rules`, `~/.claude/skills`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` point to `.agents`, `~/.codex/agents` points to `.agents/agents`, and `rules`, `skills`, and `AGENTS.md` in `~/.gemini/config` point to `.agents`. Claude does not read `.agents` directly.
+- `scripts/stow.sh` and `win-agents.ps1` make compatibility links: `~/.claude/rules`, `~/.claude/skills`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` point to `.agents`, `~/.codex/agents` points to `.agents/agents`, `~/.copilot/copilot-instructions.md` points to `.agents/AGENTS.md`, and `rules`, `skills`, and `AGENTS.md` in `~/.gemini/config` point to `.agents`. Claude and Copilot CLI do not read `~/.agents/AGENTS.md` directly.
 - Setup does not download the skills in `skills-lock.json`, because they are tracked.
 - To add or update a third-party skill, run `bun x skills add <source> -a codex -a claude-code` or `bun x skills update` at the repository root. Then commit `.agents/skills`, `.claude/skills`, and `skills-lock.json`.
 - `./scripts/verify-agents.sh` fails if a tracked skill is not in `skills-lock.json` or `skills/`, or if a link is missing.
