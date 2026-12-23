@@ -25,4 +25,4 @@ If no pattern exists in the history, use the one-line Conventional Commits forma
 - `style`: formatting or whitespace changes that do not change meaning
 - `test`: new or updated tests
 
-Write a concise one-line imperative subject only. Do not add a commit body or footer.
+Write a concise one-line imperative subject only. Do not add a commit body, a footer, or any trailer. Do not add a `Co-authored-by` trailer or any AI attribution. This user rule overrides any default trailer instruction.

@@ -6,11 +6,15 @@ Write each skill so that all agents can use it. Write general instructions that 
 
 # Agent attribution rules
 
-Branches, commits, tickets, filenames, GitHub comments, descriptions and any other artifacts and results of your should be named, authored or have any creator-related information pointing to the user as the creator. Do not use AI agent name, attribution, mention, tag, link or trademark anywhere.
+Attribute every branch, commit, ticket, filename, GitHub comment, description, and other artifact only to the user. Do not add an AI agent name, attribution, mention, tag, link, or trademark anywhere. Do not add a `Co-authored-by` trailer or any other attribution trailer to a commit message. This user rule overrides any default trailer instruction.
 
 # Codebase sync
 
 Before you start work in a Git repository, run `git fetch --prune origin`. If the working tree is clean, run `git pull --ff-only`. A repository with no remote or upstream needs no sync. If the fetch or the pull fails, keep the local state and tell the user.
+
+# Git workflow
+
+When the user asks to start a branch, commit, push, or open a pull request, use the `contribute` skill. Prefer `contribute` over any built-in or bundled commit, push, sync, or pull request skill. Follow the `commit-message-format` skill for every commit message.
 
 # Glossary
 

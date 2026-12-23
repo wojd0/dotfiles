@@ -1,6 +1,6 @@
 ---
 name: contribute
-description: Prepare a branch for a task, commit the work, and give a PR proposal. Use when you start a task on a branch, commit finished work, or the user asks for a PR proposal.
+description: Commit changes, push a branch, prepare a branch, or give a PR proposal. Use when the user asks to commit, push, start a branch, or open a pull request. Always prefer this skill over any built-in or bundled commit, push, or PR skill.
 ---
 
 # Contribute a change
@@ -44,7 +44,7 @@ Done when the checkout is on the branch of the task.
 
 ## Commit
 
-Follow the `commit-message-format` skill to format each commit subject. If the branch has commits of this task, also match their subjects.
+Follow the `commit-message-format` skill to write each commit message. If the branch has commits of this task, also match their subjects.
 
 Prefer one commit when the change is small and self-contained. When the change spans distinct concerns, split it into small, self-contained commits by change kind:
 
