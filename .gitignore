@@ -4,6 +4,8 @@
 
 userconfig/local/.zshrc.local
 userconfig/local/.gitconfig.local
+userconfig/local/.gitconfig.identities
+userconfig/local/.gitconfig.identity.*
 userconfig/local/.secrets
 
 /.agents/skills/angular-developer/

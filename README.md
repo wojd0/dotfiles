@@ -65,6 +65,15 @@ CAUTION: Make sure that you agree with the global agent rules in [`.agents/rules
 
 Run the script on the host, not in a dev container. The menu can create, register, remove, or configure a signing key. Each signing operation asks for the passphrase again, because the setup turns off passphrase caching.
 
+### Git identity for each remote
+
+```bash
+~/dotfiles/scripts/git-identity.sh add work you@company.com --match github.com/CompanyOrg
+~/dotfiles/scripts/git-identity.sh check
+```
+
+A repository whose remote starts with the `--match` prefix commits with that email. All other repositories use the default identity from `~/.gitconfig.local`. Use `list` and `remove <name>` to manage identities. Add `--signing-key <key>` to sign with a different key.
+
 ## Contributing
 
 Refer to [`AGENTS.md`](AGENTS.md) for the repository layout, the script details, and the validation commands.

@@ -17,6 +17,7 @@
 	autoupdate = true
 [include]
 	path = ~/.gitconfig.local
+	path = ~/.gitconfig.identities
 [credential "https://github.com"]
 	helper = 
 	helper = !gh auth git-credential

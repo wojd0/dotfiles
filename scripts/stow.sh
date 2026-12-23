@@ -118,5 +118,10 @@ if [ ! -f "userconfig/local/.gitconfig.local" ]; then
   echo "created userconfig/local/.gitconfig.local (set your GPG signing key)"
 fi
 
+if [ ! -f "userconfig/local/.gitconfig.identities" ]; then
+  cp "userconfig/local/.gitconfig.identities.example" "userconfig/local/.gitconfig.identities"
+  echo "created userconfig/local/.gitconfig.identities (add identities with scripts/git-identity.sh)"
+fi
+
 stow --adopt --ignore='\.example$' --ignore='^\.secrets$' -d userconfig -t "$HOME" local
 git restore --worktree -- userconfig .agents
