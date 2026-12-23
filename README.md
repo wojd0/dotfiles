@@ -26,7 +26,7 @@ Use the [`skills`](https://github.com/vercel-labs/skills) CLI to install single 
 
 Add `--agent claude-code` or `--agent codex` to install for one agent only.
 
-NOTE: These skills read shared files from `~/.agents/references` or `~/.agents/agents`: `ci-checks`, `code-triage`, `review-pr`, `split-to-prs`, `work-on-task`, and `implementation-loop`. The `skills` CLI does not install these files. To use these skills, use the [full configuration](#full-configuration).
+NOTE: These skills read shared files from `~/.agents/references` or `~/.agents/agents`: `ci-checks`, `code-triage`, `review-pr`, `split-to-prs`, `work-on-task`, and `implementation-loop`. The `skills` CLI does not install these files. To use these skills, use the [full configuration](#full-configuration). The `dotfiles-setup` skill runs the scripts of this repository, so it also needs the full configuration.
 
 ## Full configuration
 
