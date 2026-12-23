@@ -70,7 +70,7 @@ install_with_brew() {
   else
     dependencies+=(pinentry)
   fi
-  brew install "${dependencies[@]}"
+  env -u HOMEBREW_ASK HOMEBREW_NO_ASK=1 brew install "${dependencies[@]}"
 }
 
 install_bun_script() {
