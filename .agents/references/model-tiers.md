@@ -17,8 +17,8 @@ Use the lowest tier that can do the job. Move one tier up only when a role fails
 
 | Tier | Claude | GPT | Gemini |
 |---|---|---|---|
-| `light` | `haiku` | `luna` | `gemini-4-hydrogen` |
-| `standard` | `sonnet` | `sol` | `gemini-4-hydrogen` |
+| `light` | `haiku` | `luna` | `gemini-4-helium` |
+| `standard` | `sonnet` | `sol` | `gemini-4-helium` |
 | `deep` | `opus` | `sol` | `gemini-4-neon` |
 | `top` | `fable` | `astra` | `gemini-4-carbon` |
 
