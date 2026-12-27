@@ -576,11 +576,17 @@ generate_key() {
   expiration="$3"
   user_id="$name <$email>"
 
-  say "GPG will now ask you to protect the new key with a passphrase."
-  echo "Use a strong, memorable passphrase. GPG may open a separate pinentry window."
+  passphrase_options=()
+  if confirm "Protect the new key with a passphrase?" "y"; then
+    say "GPG will now ask you for the passphrase."
+    echo "Use a strong, memorable passphrase. GPG may open a separate pinentry window."
+  else
+    passphrase_options=(--batch --pinentry-mode loopback --passphrase "")
+  fi
 
   generation_status="$(
-    gpg --status-fd 1 --quick-generate-key "$user_id" ed25519 cert "$expiration"
+    gpg ${passphrase_options[@]+"${passphrase_options[@]}"} --status-fd 1 \
+      --quick-generate-key "$user_id" ed25519 cert "$expiration"
   )"
   fingerprint="$(
     printf '%s\n' "$generation_status" |
@@ -591,7 +597,8 @@ generate_key() {
     fail "GPG created a key but its fingerprint could not be determined"
   fi
 
-  gpg --quick-add-key "$fingerprint" ed25519 sign "$expiration"
+  gpg ${passphrase_options[@]+"${passphrase_options[@]}"} \
+    --quick-add-key "$fingerprint" ed25519 sign "$expiration"
   SELECTED_FINGERPRINT="$fingerprint"
 }
 

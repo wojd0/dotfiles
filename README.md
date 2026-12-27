@@ -63,7 +63,7 @@ CAUTION: Make sure that you agree with the global agent rules in [`.agents/rules
 ~/dotfiles/gpg-signing.sh
 ```
 
-Run the script on the host, not in a dev container. The menu can create, register, remove, or configure a signing key. Each signing operation asks for the passphrase again, because the setup turns off passphrase caching.
+Run the script on the host, not in a dev container. The menu can create, register, remove, or configure a signing key. You can create a key without a passphrase. For a key with a passphrase, each signing operation asks for it again, because the setup turns off passphrase caching.
 
 ### Git identity for each remote
 
