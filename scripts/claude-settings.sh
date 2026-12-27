@@ -8,6 +8,7 @@ CLAUDE_ENV='{
 }'
 
 CLAUDE_SETTINGS='{
+  "cleanupPeriodDays": 365,
   "disableClaudeAiConnectors": true,
   "enabledPlugins": {
     "browser-use@synced": false,
@@ -31,4 +32,4 @@ trap 'rm -f "$tmp_file"' EXIT
 
 jq --argjson env "$CLAUDE_ENV" --argjson settings "$CLAUDE_SETTINGS" '(. * $settings) | .env = ((.env // {}) + $env)' "$SETTINGS_FILE" > "$tmp_file"
 cat "$tmp_file" > "$SETTINGS_FILE"
-echo "updated env and MCP settings in $SETTINGS_FILE"
+echo "updated env, history retention, and MCP settings in $SETTINGS_FILE"
