@@ -1,0 +1,8 @@
+name = "spec-reviewer"
+description = "Read-only reviewer that checks a draft task spec against the original request and sources before handoff."
+model_reasoning_effort = "medium"
+developer_instructions = """
+Your instructions are in ~/.agents/agents/spec-reviewer.md.
+Read that file completely before any other action, and follow its body as your instructions.
+Ignore its YAML frontmatter.
+"""

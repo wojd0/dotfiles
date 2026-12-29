@@ -25,7 +25,7 @@ The parent gives you:
 Read `~/.agents/skills/code-triage/SKILL.md` and follow it, with these changes:
 
 1. The triage input is ready. The diff command is `git diff <base> <tree>`. The commit list is empty. Do not pin a fixed point.
-2. Give the `triage-spec` sub-agent the path of `spec.md` in the state folder. Tell it to use that brief as the spec and to read a source again only when the brief does not answer a question.
+2. Give the `triage-spec` sub-agent the path of `spec.md` in the state folder.
 3. Skip the local checks of step 3. The implementer ran them. Read the **Checks** section of `rounds/<n>/implementation.md`, and use it as the check result.
 4. Give each verifier the claim of the implementer about the finding, from the **Findings** section of `rounds/<n>/implementation.md`: `fixed`, or `declined` with its evidence. A finding that the implementer marked `fixed` needs the same proof as a new finding.
 5. If you cannot start sub-agents, do the work of each axis yourself, one axis at a time. Read the agent definition of the axis, and write its findings to `rounds/<n>/<axis>.md` before you start the next axis. Then verify each finding as `triage-verifier`, from the findings files only.

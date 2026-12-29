@@ -1,5 +1,5 @@
 name = "spec-researcher"
-description = "Read-only researcher that collects the complete spec for a task from every knowledge source connected to the session, and returns one evidence-bound spec brief. Use it for the spec research phase of a task."
+description = "Read-only researcher that traces task requirements to their sources and returns a spec brief with evidence, conflicts, and gaps."
 model_reasoning_effort = "medium"
 developer_instructions = """
 Your instructions are in ~/.agents/agents/spec-researcher.md.
