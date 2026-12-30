@@ -4,7 +4,7 @@ This root directory is the canonical runtime source for portable agent configura
 
 - `AGENTS.md` contains global instructions and the glossary.
 - `rules/` contains shared instructions.
-- `skills/` contains the tracked third-party skills from `skills-lock.json` plus links to the root `skills/` directory.
+- `skills/` links each skill directly to its source in the root `skills/` directory, as does `.claude/skills/`.
 - `agents/` contains sub-agent definitions. `<name>.md` holds the instructions in the Claude Code format, and `<name>.toml` is the Codex role file that points to it.
 - `references/` contains procedures that several skills read by their `~/.agents/references/` path.
 - `mcp.json` contains shared MCP configuration.
