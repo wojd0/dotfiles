@@ -121,18 +121,16 @@ if (-not $NoPull) {
 function Test-LockedSkills {
   $lock = Get-Content (Join-Path $Repo 'skills-lock.json') -Raw | ConvertFrom-Json
   foreach ($name in $lock.skills.PSObject.Properties.Name) {
-    if (-not (Test-Path (Join-Path $Agents "skills\$name\SKILL.md"))) {
-      throw "lock-managed skill '$name' is not tracked in .agents/skills"
+    if (-not (Test-Path (Join-Path $Repo "skills\$name\SKILL.md"))) {
+      throw "lock-managed skill '$name' is not tracked in skills/"
     }
   }
 }
 
 Test-LockedSkills
 
-# Lock-managed skills are real directories in .agents/skills. With core.symlinks=false,
-# the custom-skill links there are plain files, so custom skills come from skills/.
-$skills = @(Get-ChildItem -Directory (Join-Path $Agents 'skills')) +
-  @(Get-ChildItem -Directory (Join-Path $Repo 'skills'))
+# Git may check out symbolic links as plain files on Windows.
+$skills = @(Get-ChildItem -Directory (Join-Path $Repo 'skills'))
 
 $claude = Join-Path $HOME '.claude'
 $codex = Join-Path $HOME '.codex'
