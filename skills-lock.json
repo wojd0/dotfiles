@@ -21,6 +21,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "handoff": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "1b0bcb3a4fc86b2fd3ced50146d519ae7a244097b56c9ae5c806e81654fddafb",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "improve-codebase-architecture": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "computedHash": "a29257203a34853650b57382c47021713d7124401f57e8c7c7e5347a0fbd9455",
