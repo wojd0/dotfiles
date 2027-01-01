@@ -7,7 +7,7 @@ argument-hint: "[light|extra|heavy] <task, ticket key, Jira link, or state folde
 
 # Implement a task in a triage loop
 
-Implement the spec from `make-spec`. Each **round** has one implementer sub-agent and one triage sub-agent. The loop ends when a triage finds no confirmed problem and each check passes.
+Implement the spec from the task state folder that `~/.agents/references/task-state.md` defines. Each **round** has one implementer sub-agent and one triage sub-agent. The loop ends when a triage finds no confirmed problem and each check passes.
 
 ## Conventions
 
@@ -17,6 +17,8 @@ Implement the spec from `make-spec`. Each **round** has one implementer sub-agen
 4. Sub-agent definitions live in `~/.agents/agents/`. When a phase names a sub-agent, start it with that name as the agent type. If the agent type is not available, read its definition file and do its work yourself, and tell the user that the phase ran without the sub-agent.
 
 ## Invocation
+
+Run this skill only when the user invokes it by name, or when a task brief says that the user did. A large task, a spec or plan that is ready, or a mention of this skill in a different document is not an invocation. Without an invocation, do the task without this loop.
 
 The skill takes this input: `[light|extra|heavy] <task>`.
 

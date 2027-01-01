@@ -42,7 +42,7 @@ agy mcp list
 - `agy mcp list` must show `cua-driver` with the status `enabled`.
 - `cua-driver status` must exit without an error. If no daemon runs, the MCP server starts its own runtime, so that state is also correct.
 
-If a check fails, run the `gemini-cuse-setup` skill. Then continue here.
+If a check fails, stop. Tell the user which check failed, and ask the user to run the Gemini computer-use setup. Then continue here.
 
 ## Procedure
 
@@ -106,5 +106,5 @@ The session allows only the `mcp(cua-driver/*)` tools. It does not use `--danger
 - **Remote shells:** The worker can see only the interactive desktop session. On Windows, an SSH session or a service runs in Session 0. On macOS and Linux, an SSH session has no display. Start the delegating agent in the desktop session.
 - **Background input:** CUA Driver sends input in the background by default. Games, WebGL apps, and some Electron apps ignore background input. For those apps, add this sentence to the task: "Use `delivery_mode` `foreground` for clicks and typing."
 - **Windows elevated apps:** Windows blocks input to apps that run as administrator. If the target app is elevated, tell the user.
-- **macOS permissions:** CUA Driver needs the Accessibility and Screen Recording permissions. If the screenshot is black or input fails, run the `gemini-cuse-setup` skill.
-- **Linux KDE Wayland:** Screenshots need KWin window capture. If the screenshot fails, run the `gemini-cuse-setup` skill.
+- **macOS permissions:** CUA Driver needs the Accessibility and Screen Recording permissions. If the screenshot is black or input fails, ask the user to run the Gemini computer-use setup.
+- **Linux KDE Wayland:** Screenshots need KWin window capture. If the screenshot fails, ask the user to run the Gemini computer-use setup.

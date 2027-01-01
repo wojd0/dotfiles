@@ -7,12 +7,12 @@ description: Review and update an existing spec, show its saved research summary
 
 Check whether the saved requirements still hold. Keep external sources and code read-only. Write only the existing task's handoff. Leave implementation plans and loop history intact.
 
-First read `~/.agents/references/spec-handoff.md`. Apply its conversation rules before each turn. Handle questions, recaps, and unfinished `grill-me` interviews before any refresh. Apply confirmed feedback in one revision.
+First read `~/.agents/references/spec-handoff.md`. Apply its conversation rules before each turn. Handle questions, recaps, and unfinished grilling interviews before any refresh. Apply confirmed feedback in one revision.
 
 ## Find the handoff
 
 1. Accept a task, ticket key or link, state folder, or path to `spec.md`. Use the session handoff when the task is clear.
-2. Follow `~/.agents/references/task-state.md`. Require a matching `task.md` and `spec.md`. If either is missing, return `blocked` and recommend `make-spec`. Never create a second folder for a move.
+2. Follow `~/.agents/references/task-state.md`. Require a matching `task.md` and `spec.md`. If either is missing, return `blocked` and tell the user that the task needs a new spec. Never create a second folder for a move.
 3. Read the original request, source limits, decisions, spec, and any `sources.json`. Keep the prior inventory for comparison. Follow `~/.agents/references/spec-sources.md` to migrate older handoffs and reconstruct missing records from live evidence. Treat unknown revisions as unchecked.
 
 ## Check the evidence
@@ -33,7 +33,7 @@ First read `~/.agents/references/spec-handoff.md`. Apply its conversation rules 
 
 ## Verify and report
 
-1. Check each outcome against the request and its evidence. For substantive changes, read the invocation rules of `~/.agents/skills/make-spec/SKILL.md`. Use phases 2 to 4 and the review in phase 6 for affected claims and dependencies. Use the caller's matrix or `light`. Give the reviewer the proposed revision and inventory before replacement. If delegation is unavailable, perform the same checks yourself and disclose the self-review. Stay in this skill for delivery.
+1. Check each outcome against the request and its evidence. For substantive changes, follow `~/.agents/references/spec-research.md` for affected claims and dependencies, with its review. Use the caller's matrix or `light`. Give the reviewer the proposed revision and inventory before replacement. If delegation is unavailable, perform the same checks yourself and disclose the self-review. Stay in this skill for delivery.
 2. Generate and verify `research-index.md` from the updated inventory as in `~/.agents/references/spec-handoff.md`. If another writer changed the handoff during review, reconcile before saving. Save the matched files together. For verification alone, update only the inventory and index.
 3. Return one status to the caller. Use the shared delivery rules for a standalone refresh, feedback revision, or internal check.
 
