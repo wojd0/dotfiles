@@ -37,7 +37,7 @@ Keep new configuration in the appropriate Stow package and preserve its intended
 - Setup does not download the skills in `skills-lock.json`, because they are tracked.
 - To add a custom skill, create `skills/<name>/SKILL.md` and link `../../skills/<name>` from both skill link directories.
 - Run `./scripts/skills.sh add <owner/repo> <skill>` or `./scripts/skills.sh update` for third-party skills. The script runs the CLI in a temporary project because a direct install can overwrite links. Review and stage `skills/`, `.agents/skills/`, `.claude/skills/`, and `skills-lock.json` before verification.
-- `./scripts/verify-agents.sh` checks every locked source and both sets of tracked skill links.
+- `./scripts/verify-agents.sh` checks every locked source and both sets of tracked skill links. It also fails if a skill references a different skill that only the user can invoke (`disable-model-invocation: true`). This check ignores the `evals/` directories.
 - A skill that reads `~/.agents/references` or `~/.agents/agents` does not work after an install with `npx skills`. If you add this dependency to a skill, add the skill to the list in the "Getting skills" section of `README.md`.
 
 ## Build, Test, and Development Commands

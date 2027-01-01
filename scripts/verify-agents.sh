@@ -56,6 +56,59 @@ for link_dir in "${SKILL_LINK_DIRS[@]}"; do
   done
 done
 
+is_user_only_skill() {
+  awk '
+    NR == 1 && $0 != "---" { exit }
+    NR > 1 && $0 == "---" { exit }
+    /^disable-model-invocation:[[:space:]]*true[[:space:]]*$/ { found = 1; exit }
+    END { exit !found }
+  ' "$1"
+}
+
+skill_files=()
+while IFS= read -r skill_file; do
+  if [[ "$skill_file" != skills/*/evals/* ]] && [ -f "$skill_file" ] && [ ! -L "$skill_file" ]; then
+    skill_files+=("$skill_file")
+  fi
+done < <(git ls-files -- skills)
+
+user_only_references=""
+for skill_file in "${skill_files[@]}"; do
+  skill_dir="${skill_file%/SKILL.md}"
+  skill_name="${skill_dir##*/}"
+  if [ "$skill_file" != "skills/$skill_name/SKILL.md" ] || ! is_user_only_skill "$skill_file"; then
+    continue
+  fi
+
+  name_end='([^[:alnum:]_-]|$)'
+  reference_pattern="\`[/\$]?$skill_name\`"
+  reference_pattern+="|(^|[^[:alnum:]_./~-])[/\$]$skill_name([^[:alnum:]_/-]|$)"
+  reference_pattern+="|skills/$skill_name$name_end"
+  reference_pattern+="|(^|[^[:alnum:]_-])$skill_name[*\"']* skill$name_end"
+
+  other_files=()
+  for other_file in "${skill_files[@]}"; do
+    case "$other_file" in
+      "$skill_dir"/*) ;;
+      *) other_files+=("$other_file") ;;
+    esac
+  done
+
+  grep_status=0
+  matches="$(grep -nHIE -- "$reference_pattern" "${other_files[@]}")" || grep_status=$?
+  if [ "$grep_status" -gt 1 ]; then
+    fail "could not search for references to the skill '$skill_name'"
+  fi
+
+  if [ -n "$matches" ]; then
+    user_only_references+="user-invoked skill '$skill_name' is referenced by another skill:"$'\n'"$matches"$'\n'
+  fi
+done
+
+if [ -n "$user_only_references" ]; then
+  fail "$user_only_references"
+fi
+
 for agent_file in .agents/agents/*.md; do
   if [ ! -f "$agent_file" ]; then
     continue
