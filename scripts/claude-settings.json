@@ -1,0 +1,11 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
+  },
+  "cleanupPeriodDays": 365,
+  "disableClaudeAiConnectors": true,
+  "enabledPlugins": {
+    "browser-use@synced": false,
+    "browser-use@inline": false
+  }
+}

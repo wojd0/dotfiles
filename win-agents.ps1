@@ -5,6 +5,7 @@
 .DESCRIPTION
   Links the contents of .agents and skills into ~/.agents, ~/.claude, ~/.codex, ~/.copilot, and ~/.gemini/config.
   It checks that the tracked skills from skills-lock.json are present first.
+  It merges scripts/claude-settings.json into ~/.claude/settings.json.
   It does not install packages and does not touch the shell, git, local, or cron packages.
   Directories become junctions and files become hard links, so no administrator rights are needed.
   Hard links break when git replaces a file, so run this script again after each pull.
@@ -110,12 +111,38 @@ function Sync-Skills($dst) {
 }
 
 if (-not $NoPull) {
-  if (git -C $Repo status --porcelain) {
+  if (git -C $Repo status --porcelain --untracked-files=no) {
     Write-Warning 'the working tree has local changes; skip the pull'
   } else {
+    $head = git -C $Repo rev-parse HEAD
     git -C $Repo pull --ff-only
     if ($LASTEXITCODE -ne 0) { throw 'git pull --ff-only failed' }
+    if ((git -C $Repo rev-parse HEAD) -ne $head) {
+      & $PSCommandPath -NoPull
+      return
+    }
   }
+}
+
+function Merge-Json($target, $source) {
+  foreach ($property in $source.PSObject.Properties) {
+    $current = $target.PSObject.Properties[$property.Name]
+    $object = [System.Management.Automation.PSCustomObject]
+    if ($current -and $current.Value -is $object -and $property.Value -is $object) {
+      Merge-Json $current.Value $property.Value
+    } else {
+      $target | Add-Member -NotePropertyName $property.Name -NotePropertyValue $property.Value -Force
+    }
+  }
+}
+
+function Sync-ClaudeSettings($path) {
+  $settings = $null
+  if (Test-Path -LiteralPath $path) { $settings = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json }
+  if (-not $settings) { $settings = New-Object System.Management.Automation.PSObject }
+  Merge-Json $settings (Get-Content (Join-Path $Repo 'scripts\claude-settings.json') -Raw -Encoding UTF8 | ConvertFrom-Json)
+  [IO.File]::WriteAllText($path, ($settings | ConvertTo-Json -Depth 100) + "`n")
+  Write-Host "updated $path"
 }
 
 function Test-LockedSkills {
@@ -148,8 +175,10 @@ Sync-Item (Join-Path $Agents 'rules') (Join-Path $claude 'rules')
 Sync-Item (Join-Path $Agents 'agents') (Join-Path $claude 'agents')
 Sync-Item (Join-Path $Agents 'AGENTS.md') (Join-Path $claude 'CLAUDE.md')
 Sync-Skills (Join-Path $claude 'skills')
+Sync-ClaudeSettings (Join-Path $claude 'settings.json')
 
 Sync-Item (Join-Path $Agents 'agents') (Join-Path $codex 'agents')
+Sync-Item (Join-Path $Agents 'AGENTS.md') (Join-Path $codex 'AGENTS.md')
 
 Sync-Item (Join-Path $Agents 'AGENTS.md') (Join-Path $copilot 'copilot-instructions.md')
 
