@@ -2,6 +2,8 @@
 
 Each thread gets one brief file. Replace each `<placeholder>` and write absolute paths. Write the brief so that a reader with no history of the project can do the work.
 
+For a batch of related tasks, reviews, or audits, put shared project context, build/test commands, any resource-lock wrapper, Git rules, out-of-scope rules, and the status block in `<batch>/common.md` and reference it from each brief instead of repeating it.
+
 Each brief ends with the status block section below.
 
 ## Status block
@@ -94,4 +96,23 @@ Branches to merge, in order: <branch, head commit, task brief path, and report p
 4. Fix the failures that the merges caused, in separate commits. If one task caused a failure alone, name the task in Concerns and do not fix it here.
 5. In the report, list each conflict and its resolution, and each fix commit.
 6. Do not push.
+```
+
+## Audit / research brief
+
+```markdown
+# Audit: <topic>
+
+Repository: <path>
+Base commit: <commit>
+
+## Goal
+<What to investigate or audit, and what is out of scope.>
+
+## Work
+1. Read the agent instructions of the repository. Do not change tracked files or commit.
+2. Prove each finding with an exact code path, file and line, or a read-only check.
+3. Try to prove each finding wrong. Keep only what survives.
+4. Rank findings by impact. For each: id, severity (high, medium, or low), file and line, failure scenario, smallest good fix, and affected files.
+5. Mark product decisions separately from defects so the user can decide them.
 ```
