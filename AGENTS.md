@@ -61,6 +61,8 @@ Every change should pass agent verification. For shell changes, also run `zsh -i
 
 Follow the `commit-message-format` skill for commit subjects. Keep commits focused. Pull requests should explain the affected package, list validation commands run, and call out new external dependencies or manual setup. Include screenshots only for changes with visible UI impact.
 
+Whenever the user asks to push changes to `main`, also pull `main` in the main checkout of this repository on the machine where the changes were made and run `./scripts/stow.sh` (plus any other affected setup script, such as `./scripts/cron.sh`) so the updated version is installed immediately.
+
 ## Security & Configuration
 
 Never commit real credentials or populated `.secrets` files. Tracked configuration such as `.npmrc` must reference environment variables rather than contain tokens. Update `.secrets.example` with empty placeholders and check that no secret or machine-specific value is tracked before you configure a remote or publish.
